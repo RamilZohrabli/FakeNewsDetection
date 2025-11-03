@@ -1,0 +1,47 @@
+# BiLSTM 모델 학습 설정
+
+# 학습 하이퍼파라미터
+epochs: 20
+batch_size: 64
+lr: 0.001
+max_len: 256
+patience: 4
+num_workers: 0
+weight_decay: 0.01
+label_smoothing: 0.05
+amp: true
+
+# Vocabulary 설정
+max_vocab_size: 20000
+min_freq: 1
+
+# 모델 하이퍼파라미터
+model:
+  embedding_dim: 128
+  hidden_size: 128
+  num_layers: 1
+  dropout: 0.3
+  pooling: attention
+
+# 데이터 경로
+data:
+  train_path: "data/train.csv"
+  val_path: "data/validation.csv"
+  text_fields: ["title", "text"]
+
+# 출력 설정
+output:
+  model_dir: "models"
+  log_dir: "logs"
+
+# Data augmentation (token-level)
+augmentation:
+  enable: true
+  word_dropout: 0.02  # replace random tokens with <unk>
+  random_swap: 0.005   # swap two random tokens occasionally
+
+# LR scheduler (ReduceLROnPlateau)
+plateau:
+  patience: 2
+  factor: 0.5
+

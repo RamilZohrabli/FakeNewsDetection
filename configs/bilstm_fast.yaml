@@ -1,0 +1,40 @@
+# Fast/lean BiLSTM config for quick smoke tests
+
+# 학습 하이퍼파라미터 (smaller for quick run)
+epochs: 1
+batch_size: 16
+lr: 0.001
+max_len: 128
+patience: 1
+num_workers: 0
+weight_decay: 0.0
+label_smoothing: 0.0
+amp: true
+
+# Vocabulary 설정
+max_vocab_size: 5000
+min_freq: 1
+
+# 모델 하이퍼파라미터
+model:
+  embedding_dim: 64
+  hidden_size: 64
+  num_layers: 1
+  dropout: 0.2
+  pooling: attention
+
+# 데이터 경로
+data:
+  train_path: "data/train.csv"
+  val_path: "data/validation.csv"
+  text_fields: ["title", "text"]
+
+# 출력 설정
+output:
+  model_dir: "models"
+  log_dir: "logs"
+
+augmentation:
+  enable: true
+  word_dropout: 0.02
+  random_swap: 0.005
